@@ -1,0 +1,18 @@
+aw_server:
+  base_url: "http://localhost:5600"
+  client_name: "aw-watcher-shell"
+
+shell_watcher:
+  # Poll interval (seconds) for history files when filesystem events are coalesced.
+  poll_seconds: 2
+  # Where the per-file byte-offset state lives.
+  state_path: "~/.local/state/aw-watcher-shell/state.json"
+  # Regex denylist: any command matching one of these is dropped before posting.
+  # Patterns are case-insensitive. Override by copying to denylist.yaml.
+  redact_patterns:
+    - "(?i)(token|password|passwd|secret|api[_-]?key|bearer)\\s*[=:]"
+    - "(?i)export\\s+\\w*(token|secret|key)\\w*="
+
+agent_query:
+  # Idle gap (seconds) used to split AFK events into sessions.
+  session_gap_seconds: 900

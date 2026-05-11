@@ -1,0 +1,4 @@
+redact_patterns:
+  - "(?i)(token|password|passwd|secret|api[_-]?key|bearer)\\s*[=:]"
+  - "(?i)export\\s+\\w*(token|secret|key)\\w*="
+  - "(?i)curl[^|;&]*-H[^|;&]*authorization"
